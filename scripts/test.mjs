@@ -14,7 +14,7 @@ const prova = (nome, ok, nota = '') => {
 };
 
 const originale = execFileSync('git', ['show', `${process.env.RIFERIMENTO || '78053a1'}:index.html`], { encoding: 'utf8' });
-const nuovo = await readFile('index.html', 'utf8');
+const nuovo = (await readFile('index.html', 'utf8')).replaceAll('\r\n', '\n');
 const browser = await chromium.launch({ channel: 'msedge' });
 
 async function apri(opzioni = {}) {
@@ -89,6 +89,9 @@ const scorriTutto = async (page) => {
   const { ctx, page, errori, esterne, rotte } = await apri();
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await scorriTutto(page);
+  // in rete le immagini "pigre" possono arrivare un attimo dopo lo scorrimento
+  for (const i of await page.locator('img').all()) await i.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).catch(() => {});
   prova('Nessun errore o avviso in console', errori.length === 0, errori.join(' | '));
   prova('Nessuna risorsa mancante', rotte.length === 0, rotte.join(' '));
   prova('Nessuna richiesta a server esterni senza un clic', esterne.length === 0, esterne.join(' '));
