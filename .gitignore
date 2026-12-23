@@ -1,0 +1,5 @@
+node_modules/
+# materiale di revisione: resta in locale, non va pubblicato
+anteprima/
+PREVIEW-REPORT.md
+.claude/

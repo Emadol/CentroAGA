@@ -1,0 +1,36 @@
+.testata { position: sticky; top: 0; z-index: 30; height: var(--testata); background: var(--bianco); border-bottom: 1px solid var(--filo); }
+.testata-riga { display: flex; align-items: center; gap: 24px; height: 100%; width: min(100% - var(--margine) * 2, var(--larghezza)); margin-inline: auto; }
+.marchio { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+.marchio-logo img { height: 46px; width: auto; }
+.marchio-nome { display: grid; color: var(--inchiostro); text-decoration: none; line-height: 1.15; padding-block: 6px; }
+.marchio-nome strong { font: 720 1.3rem/1.1 var(--titoli); font-stretch: 85%; }
+.marchio-nome span { display: none; font-size: .68rem; color: var(--grigio); max-width: 30ch; }
+
+.menu ul { display: flex; gap: 4px; }
+.menu li a { display: block; padding: 11px 12px; font-size: .92rem; color: var(--inchiostro); text-decoration: none; white-space: nowrap; border-radius: 999px; transition: background-color .25s; }
+.menu li a:hover { background: var(--nebbia); }
+.menu li a[aria-current='true'] { color: var(--pervinca); font-weight: 700; }
+.menu-recapito { display: none; }
+.menu-tasto { display: none; width: 46px; height: 46px; background: none; border: 0; cursor: pointer; place-items: center; }
+.menu-tasto-segno, .menu-tasto-segno::before { display: block; width: 22px; height: 2px; background: var(--inchiostro); transition: transform .3s var(--curva); }
+.menu-tasto-segno { transform: translateY(-4px); }
+.menu-tasto-segno::before { content: ''; transform: translateY(8px); }
+.menu-tasto[aria-expanded='true'] .menu-tasto-segno { transform: rotate(45deg); }
+.menu-tasto[aria-expanded='true'] .menu-tasto-segno::before { transform: rotate(-90deg); }
+
+@media (min-width: 1360px) { .marchio-nome span { display: block; } }
+
+@media (max-width: 1079px) {
+  .menu-tasto { display: grid; }
+  .js .menu { position: fixed; inset: var(--testata) 0 0; background: var(--bianco); padding: 24px var(--margine) 40px; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .25s, transform .4s var(--curva), visibility 0s .25s; }
+  .js .menu.aperto { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .4s var(--curva); }
+  .js .menu ul { display: block; }
+  .menu li a { padding: 12px 0; border-radius: 0; border-bottom: 1px solid var(--filo); font: 660 1.9rem/1.2 var(--titoli); font-stretch: 85%; }
+  .menu li a:hover { background: none; }
+  .js .menu-recapito { display: grid; margin-top: 28px; gap: 4px; }
+  .menu-recapito a { padding-block: 8px; }
+  /* senza JavaScript il menu resta scorrevole in riga */
+  html:not(.js) .menu-tasto { display: none; }
+  html:not(.js) .menu { overflow-x: auto; max-width: 50vw; }
+}
+@media (max-width: 420px) { .marchio-logo img { height: 40px; } .testata-riga { gap: 10px; } }

@@ -1,0 +1,57 @@
+@font-face { font-family: 'Bricolage'; src: url('../fonts/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../fonts/atkinson.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
+/* Colori presi dal logo ASP Palermo: pervinca e pesca */
+:root {
+  --inchiostro: #181a33;
+  --grigio: #52566e;
+  --bianco: #fff;
+  --nebbia: #f3f4f8;
+  --filo: #d9dbe7;
+  --pervinca: #454c93;
+  --pervinca-scura: #343a77;
+  --pesca: #f7ae80;
+  --notte: #0f1024;
+
+  --titoli: 'Bricolage', 'Arial Narrow', system-ui, sans-serif;
+  --testo: 'Atkinson', system-ui, sans-serif;
+
+  --margine: clamp(20px, 5.5vw, 88px);
+  --larghezza: 1320px;
+  --respiro: clamp(88px, 13vw, 184px);
+  --testata: 68px;
+  --curva: cubic-bezier(.2, .7, .1, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--testata); }
+body { font: 400 1.0625rem/1.65 var(--testo); color: var(--inchiostro); background: var(--bianco); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--pervinca); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+ul, ol { list-style: none; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--pervinca); outline-offset: 3px; }
+
+h1, h2, h3, h4 { font-family: var(--titoli); line-height: 1.02; text-wrap: balance; }
+h1, h2 { font-stretch: 82%; font-weight: 700; letter-spacing: -.018em; }
+h2 { font-size: clamp(2.9rem, 8vw, 7rem); line-height: .94; }
+h3 { font-size: clamp(1.65rem, 3vw, 2.5rem); font-stretch: 88%; font-weight: 640; letter-spacing: -.01em; }
+h4 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 640; }
+p { text-wrap: pretty; }
+
+.colonna { width: min(100% - var(--margine) * 2, var(--larghezza)); margin-inline: auto; }
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salta { position: fixed; left: 12px; top: -80px; z-index: 50; background: var(--inchiostro); color: var(--bianco); padding: 10px 18px; }
+.salta:focus { top: 12px; }
+
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
+.pulsante { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 12px 26px; border-radius: 999px; background: var(--pervinca); color: var(--bianco); font: 700 1rem/1.2 var(--testo); text-decoration: none; border: 0; cursor: pointer; transition: background-color .25s, transform .35s var(--curva); }
+.pulsante:hover { background: var(--pervinca-scura); }
+.pulsante:active { transform: scale(.97); }
+.pulsante-piccolo { min-height: 44px; padding: 8px 20px; font-size: .95rem; }
+.pulsante-chiaro { background: var(--bianco); color: var(--inchiostro); }
+.pulsante-chiaro:hover { background: var(--pesca); }
+.triangolo { width: 0; height: 0; border-block: 7px solid transparent; border-left: 11px solid currentColor; }
+.collegamento { display: inline-block; font-weight: 700; padding-block: 10px; text-decoration: underline; text-underline-offset: .35em; transition: text-underline-offset .25s var(--curva); }
+.collegamento:hover { text-underline-offset: .55em; }

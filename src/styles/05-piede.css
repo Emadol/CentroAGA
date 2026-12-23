@@ -1,0 +1,24 @@
+/* Il contenuto del footer è quello originale, invariato: qui cambia solo l'aspetto. */
+footer { background: var(--nebbia); border-top: 1px solid var(--filo); padding-block: 64px calc(48px + env(safe-area-inset-bottom)); font-size: .84rem; line-height: 1.7; color: #474b63; }
+.footer-content, .footer-bottom { width: min(100% - var(--margine) * 2, var(--larghezza)); margin-inline: auto; }
+.footer-content { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 32px 40px; padding-bottom: 44px; border-bottom: 1px solid #cdd0e0; }
+.footer-section h3 { font: 700 .9rem/1.4 var(--testo); color: var(--inchiostro); margin-bottom: 12px; }
+.footer-section p { margin-bottom: 4px; }
+.footer-section a { display: block; padding-block: 3px; }
+footer a { color: #474b63 !important; text-decoration: none; overflow-wrap: anywhere; }
+footer a:hover { color: var(--pervinca) !important; text-decoration: underline; }
+.footer-bottom { padding-top: 32px; }
+.footer-bottom h3 { font: 700 .9rem/1.4 var(--testo); color: var(--inchiostro); }
+.footer-bottom p { max-width: 96ch; }
+.footer-bottom p a { text-decoration: underline; }
+@media (max-width: 899px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .footer-content { grid-template-columns: 1fr; }
+  .footer-section { border-bottom: 1px solid #dfe1ec; padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { .testata, .film-pausa, .sala { display: none; } }
