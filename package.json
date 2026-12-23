@@ -1,0 +1,18 @@
+{
+  "name": "centro-aga",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

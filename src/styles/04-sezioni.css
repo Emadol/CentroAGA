@@ -1,0 +1,111 @@
+.intestazione { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; margin-bottom: clamp(48px, 8vw, 112px); }
+.intestazione p { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.45; color: var(--grigio); max-width: 34ch; }
+
+/* In breve: quattro affermazioni sfalsate, senza riquadri */
+.breve { padding-block: var(--respiro) 0; }
+.breve-griglia { width: min(100% - var(--margine) * 2, var(--larghezza)); margin-inline: auto; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(40px, 6vw, 88px) 24px; }
+.breve dt { font-family: var(--titoli); font-stretch: 80%; font-weight: 700; line-height: .96; letter-spacing: -.015em; margin-bottom: 14px; text-wrap: balance; }
+.breve dd { color: var(--grigio); max-width: 40ch; }
+.breve-voce:nth-child(1) { grid-column: 1 / 8; }
+.breve-voce:nth-child(1) dt { font-size: clamp(3.6rem, 11vw, 10rem); color: var(--pervinca); }
+.breve-voce:nth-child(2) { grid-column: 8 / 13; align-self: end; }
+.breve-voce:nth-child(3) { grid-column: 2 / 7; }
+.breve-voce:nth-child(4) { grid-column: 7 / 13; }
+.breve-voce:nth-child(n+2) dt { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+
+/* Chi siamo */
+.equipe { padding-block: var(--respiro); }
+.equipe-racconto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.equipe-testo h3 { margin-bottom: 22px; }
+.equipe-testo p { font-size: 1.2rem; max-width: 46ch; }
+.equipe-foto { margin-right: calc(var(--margine) * -1); margin-top: clamp(0px, 6vw, 96px); }
+.equipe-foto picture { display: block; overflow: hidden; border-radius: 22px 0 0 22px; }
+.equipe-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+figcaption { font-size: .85rem; color: var(--grigio); padding-top: 10px; }
+.vantaggi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 5vw, 80px); margin-top: var(--respiro); }
+.vantaggi h3 { max-width: 14ch; }
+.vantaggi-elenco li { padding-block: 16px; border-top: 1px solid var(--filo); font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.vantaggi-elenco li:last-child { border-bottom: 1px solid var(--filo); }
+.distintivi { margin-top: var(--respiro); font-family: var(--titoli); font-size: clamp(2rem, 5.2vw, 4.6rem); font-stretch: 84%; font-weight: 600; line-height: 1.08; letter-spacing: -.012em; max-width: 24ch; color: var(--pervinca); }
+
+/* Cosa facciamo: la locandina delle attività di gruppo */
+.attivita { padding-top: var(--respiro); padding-bottom: var(--respiro); border-top: 1px solid var(--filo); }
+.locandina { background: var(--pervinca); color: var(--bianco); padding-block: clamp(64px, 9vw, 128px); }
+.locandina h3 { color: var(--pesca); margin-bottom: clamp(28px, 4vw, 56px); }
+.locandina-elenco li { font-family: var(--titoli); font-stretch: 78%; font-weight: 700; font-size: clamp(2.3rem, 6.6vw, 6.2rem); line-height: 1; letter-spacing: -.012em; padding-block: clamp(14px, 2vw, 26px); border-top: 1px solid rgb(255 255 255 / .3); text-wrap: balance; }
+.locandina-elenco li:nth-child(even) { text-align: right; }
+.locandina-elenco { margin-bottom: 36px; }
+.locandina .collegamento { color: var(--bianco); }
+.locandina :focus-visible { outline-color: var(--pesca); }
+.aree { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(48px, 7vw, 104px) 32px; padding-top: var(--respiro); }
+.area { grid-column: span 2; border-top: 2px solid var(--inchiostro); padding-top: 20px; }
+.area:nth-child(-n+2) { grid-column: span 3; }
+.area h3 { margin-bottom: 20px; }
+.area:nth-child(-n+2) h3 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.area-voci li { padding-block: 9px; color: var(--grigio); }
+.area-voci li + li { border-top: 1px solid var(--filo); }
+
+/* Come accedere */
+.accesso { background: var(--nebbia); padding-top: var(--respiro); }
+.modalita { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+.modalita h3 { grid-row: span 2; }
+.modalita > p { color: var(--grigio); margin-bottom: 14px; }
+.modalita-elenco li { padding-block: 20px; border-top: 1px solid #cdd0e0; font: 560 clamp(1.3rem, 2.4vw, 2rem)/1.2 var(--titoli); font-stretch: 90%; }
+.percorso { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 80px); margin-top: var(--respiro); align-items: start; }
+.percorso > h3 { position: sticky; top: calc(var(--testata) + 40px); max-width: 12ch; font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+/* la numerazione ha senso: le fasi sono in sequenza */
+.fasi { counter-reset: fase; position: relative; }
+.fasi::before, .fasi::after { content: ''; position: absolute; left: 25px; top: 26px; bottom: 26px; width: 2px; background: #cdd0e0; }
+.fasi::after { background: var(--pervinca); transform-origin: top; transform: scaleY(var(--linea, 1)); }
+.fase { counter-increment: fase; position: relative; padding: 4px 0 clamp(48px, 7vw, 96px) 92px; }
+.fase:last-child { padding-bottom: 0; }
+.fase::before { content: counter(fase); position: absolute; left: 0; top: 0; z-index: 1; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--pervinca); color: var(--bianco); font: 700 1.4rem/1 var(--titoli); }
+.fase-quando { color: var(--pervinca); font-weight: 700; margin-bottom: 4px; }
+.fase h4 { margin-bottom: 12px; font-size: clamp(1.7rem, 3vw, 2.5rem); font-stretch: 86%; }
+.fase p:last-child { color: var(--grigio); max-width: 58ch; }
+.garanzie { margin-top: var(--respiro); background: var(--pesca); padding-block: clamp(56px, 8vw, 112px); }
+.garanzie p { font-family: var(--titoli); font-stretch: 80%; font-weight: 720; font-size: clamp(2.2rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.015em; max-width: 22ch; text-wrap: balance; }
+.garanzie p + p { margin-top: .5em; margin-left: auto; text-align: right; }
+
+/* Contatti */
+.contatti { padding-block: var(--respiro); }
+.numero { border-block: 2px solid var(--inchiostro); padding-block: 18px 26px; }
+.numero span { display: block; color: var(--grigio); }
+.numero a { display: inline-block; font-family: var(--titoli); font-stretch: 78%; font-weight: 740; font-size: clamp(3.4rem, 15.5vw, 14rem); line-height: .95; letter-spacing: -.02em; color: var(--inchiostro); text-decoration: none; white-space: nowrap; transition: color .25s; }
+.numero a:hover { color: var(--pervinca); }
+.recapiti { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-block: 36px clamp(64px, 9vw, 120px); }
+.recapiti h3, .referenti h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.recapiti p { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.4; overflow-wrap: anywhere; }
+.sede { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.sede img { width: 100%; border-radius: 22px; }
+.referenti dl > div { padding-block: 14px; border-top: 1px solid var(--filo); }
+.referenti dt { font-size: .92rem; color: var(--grigio); line-height: 1.4; }
+.referenti dd { font-weight: 700; }
+.referenti .pulsante { margin-top: 20px; }
+
+@media (max-width: 1000px) {
+  .aree { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area, .area:nth-child(-n+2) { grid-column: span 1; }
+  .area:nth-child(5) { grid-column: span 2; }
+  .area:nth-child(-n+2) h3 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+}
+@media (max-width: 899px) {
+  .intestazione, .equipe-racconto, .vantaggi, .modalita, .percorso, .sede { grid-template-columns: minmax(0, 1fr); }
+  .modalita h3 { grid-row: auto; margin-bottom: 14px; }
+  .percorso > h3 { position: static; max-width: none; }
+  .equipe-foto { margin: 0 calc(var(--margine) * -1); }
+  .equipe-foto picture { border-radius: 0; }
+  .equipe-foto figcaption { padding-inline: var(--margine); }
+  .recapiti { grid-template-columns: 1fr; }
+  .breve-voce:nth-child(n) { grid-column: 1 / -1; }
+  .breve-voce:nth-child(even) { padding-left: 12%; }
+}
+@media (max-width: 620px) {
+  .aree { grid-template-columns: minmax(0, 1fr); }
+  .area:nth-child(n) { grid-column: span 1; }
+  .locandina-elenco li:nth-child(even) { text-align: left; }
+  .fase { padding-left: 66px; }
+  .fase::before { width: 40px; height: 40px; font-size: 1.15rem; }
+  .fasi::before, .fasi::after { left: 19px; }
+  .garanzie p + p { text-align: left; }
+}
