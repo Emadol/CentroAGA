@@ -13,7 +13,7 @@ const prova = (nome, ok, nota = '') => {
   console.log(`${ok ? 'OK     ' : 'FALLITO'} ${nome}${nota ? ` — ${nota}` : ''}`);
 };
 
-const originale = execFileSync('git', ['show', 'main:index.html'], { encoding: 'utf8' });
+const originale = execFileSync('git', ['show', `${process.env.RIFERIMENTO || '78053a1'}:index.html`], { encoding: 'utf8' });
 const nuovo = await readFile('index.html', 'utf8');
 const browser = await chromium.launch({ channel: 'msedge' });
 
