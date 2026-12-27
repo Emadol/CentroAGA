@@ -13,7 +13,27 @@ const prova = (nome, ok, nota = '') => {
   console.log(`${ok ? 'OK     ' : 'FALLITO'} ${nome}${nota ? ` — ${nota}` : ''}`);
 };
 
-const originale = execFileSync('git', ['show', `${process.env.RIFERIMENTO || '78053a1'}:index.html`], { encoding: 'utf8' });
+let originale = execFileSync('git', ['show', `${process.env.RIFERIMENTO || '78053a1'}:index.html`], { encoding: 'utf8' });
+// Correzioni approvate il 27/12/2026: per il resto il footer deve restare quello di partenza.
+const CORREZIONI = [
+  ["non rappresenta la testata ufficiale", "non rappresenta il sito ufficiale"],
+  ["Privacy Policy conforme al Codice Privacy vigente.", "Il sito non contiene moduli e il webmaster non raccoglie dati personali dei visitatori."],
+  ["<br> sito creato interamente da", "<br> Sito creato interamente da"],
+  ["di propia volontà", "di propria volontà"],
+  ["<br> per maggiori informazioni", "<br> Per maggiori informazioni"],
+  // orari ufficiali ASP (footer, poi Contatti)
+  ["<p>Lunedì - Venerdì</p>", "<p>Lunedì - Giovedì</p>"],
+  ["<p>9:00 - 17:00</p>", "<p>9:00 - 13:30</p>\n                <p>14:00 - 17:30</p>\n                <p>Venerdì</p>\n                <p>9:00 - 13:30</p>"],
+  ["<p>Lunedì - Venerdì<br>9:00 - 17:00</p>", "<p>Lunedì - Giovedì<br>9:00 - 13:30<br>14:00 - 17:30</p><p>Venerdì<br>9:00 - 13:30</p>"],
+  // équipe completa (Chi Siamo e In breve)
+  ["L'équipe del Centro AGA opera con psichiatri, neuropsichiatri infantili, psicologi, tecnici della riabilitazione, educatori e assistenti sociali. Grazie a questa sinergia è possibile garantire un'assistenza multidisciplinare che tiene conto di tutte le dimensioni di vita dell'utente, dalla dimensione clinica a quella evolutiva e sociale.", "L'équipe multiprofessionale del Centro AGA è composta da medici, psichiatri, neuropsichiatri infantili, psicologi, infermieri, operatori sanitari, pedagogisti, educatori, tecnici della riabilitazione e assistenti sociali. Le diverse figure collaborano per offrire un percorso di accoglienza, valutazione, cura e riabilitazione costruito sulle esigenze della persona, tenendo conto di tutte le dimensioni della sua vita: clinica, evolutiva e sociale."],
+  ["Psichiatri, psicologi, neuropsichiatri, educatori, assistenti sociali e tecnici della riabilitazione lavorano insieme per te.", "Medici, psicologi, infermieri, educatori e altri professionisti lavorano insieme per te."],
+  ["<li>Interventi psicoeducativi individuali</li>", "<li>Interventi psicoeducativi individuali e familiari</li><li>Interventi pedagogici</li>"],
+];
+for (const [prima, dopo] of CORREZIONI) {
+  if (!originale.includes(prima)) throw new Error(`Testo di partenza non trovato: ${prima}`);
+  originale = originale.replace(prima, dopo);
+}
 const nuovo = (await readFile('index.html', 'utf8')).replaceAll('\r\n', '\n');
 const browser = await chromium.launch({ channel: 'msedge' });
 
@@ -75,8 +95,8 @@ const scorriTutto = async (page) => {
       ancorePerse: [...a.querySelectorAll('[id]')].map((x) => x.id).filter((id) => id !== 'mainNav' && !b.getElementById(id)),
     };
   }, [originale, nuovo]);
-  prova('Footer: HTML identico carattere per carattere', r.a.html.replaceAll('\r\n', '\n') === r.b.html.replaceAll('\r\n', '\n'));
-  prova('Footer: testo identico', r.a.testo.replaceAll('\r\n', '\n') === r.b.testo.replaceAll('\r\n', '\n'), `${r.a.testo.length} caratteri`);
+  prova('Footer: HTML identico, salvo le correzioni approvate', r.a.html.replaceAll('\r\n', '\n') === r.b.html.replaceAll('\r\n', '\n'));
+  prova('Footer: testo identico, salvo le correzioni approvate', r.a.testo.replaceAll('\r\n', '\n') === r.b.testo.replaceAll('\r\n', '\n'), `${r.a.testo.length} caratteri`);
   prova('Footer: collegamenti identici', JSON.stringify(r.a.link) === JSON.stringify(r.b.link), `${r.b.link.length} collegamenti`);
   prova('Contenuti originali presenti', r.mancanti.length === 0, r.mancanti.join(' / '));
   prova('Collegamenti originali conservati', r.linkPersi.length === 0, r.linkPersi.join(' '));
@@ -190,11 +210,11 @@ const scorriTutto = async (page) => {
 }
 
 /* ---- Schermi diversi ---- */
-for (const [w, h] of [[320, 568], [360, 740], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1920, 1080], [2560, 1440]]) {
+for (const [w, h] of [[320, 568], [360, 640], [375, 553], [390, 664], [390, 844], [430, 739], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1920, 1080], [2560, 1440]]) {
   const { ctx, page } = await apri({ viewport: { width: w, height: h } });
   await page.goto(BASE, { waitUntil: 'networkidle' });
   const corsa = await page.evaluate(() => document.querySelector('.scena').offsetHeight - document.querySelector('.scena-palco').offsetHeight);
-  await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, corsa * 0.85));
+  await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, corsa * 0.85) + (await page.evaluate(() => (document.documentElement.classList.contains('cinema') ? Math.max(0, document.querySelector('.scena-palco').offsetHeight + 68 - innerHeight) : 0))));
   await page.waitForTimeout(250);
   const r = await page.evaluate(() => {
     const fuori = [...document.querySelectorAll('h1,h2,h3,h4,p,a,button,li,dt,dd')]
@@ -206,7 +226,7 @@ for (const [w, h] of [[320, 568], [360, 740], [390, 844], [844, 390], [768, 1024
     const tagliato = cinema && (t.top < 66 || t.bottom > innerHeight + 2);
     return { scorr: document.documentElement.scrollWidth - innerWidth, fuori, tagliato, cinema };
   });
-  prova(`Schermo ${w}×${h}: niente fuori margine o tagliato`, r.scorr <= 0 && r.fuori.length === 0 && !r.tagliato, `${r.cinema ? 'regia' : 'semplice'}${r.fuori.length ? ` ${r.fuori}` : ''}${r.tagliato ? ' testo del video tagliato' : ''}`);
+  prova(`Schermo ${w}×${h}: niente fuori margine o tagliato, animazione sugli schermi verticali`, r.scorr <= 0 && r.fuori.length === 0 && !r.tagliato && (w > h || r.cinema), `${r.cinema ? 'regia' : 'semplice'}${r.fuori.length ? ` ${r.fuori}` : ''}${r.tagliato ? ' testo del video tagliato' : ''}`);
   await ctx.close();
 }
 

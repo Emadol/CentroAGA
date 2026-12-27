@@ -5,7 +5,7 @@ export function pagina(c, { footer, dimensioni, v }) {
   const { site, contatti, navigazione, apertura, film, inBreve, chiSiamo, cosaFacciamo, accesso, recapiti } = c;
   const youtube = `https://www.youtube.com/watch?v=${film.youtubeId}`;
 
-  const foto = (nome, alt, sizes, { pigra = true, classe = '' } = {}) => {
+  const foto = (nome, alt, sizes, { pigra = true, prioritaria = false, classe = '' } = {}) => {
     const larghezze = Object.keys(dimensioni)
       .filter((f) => f.startsWith(`${nome}-`) && f.endsWith('.jpg'))
       .map((f) => dimensioni[f][0])
@@ -16,7 +16,7 @@ export function pagina(c, { footer, dimensioni, v }) {
     return `<picture${classe ? ` class="${classe}"` : ''}>
 <source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">
 <source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">
-<img src="assets/img/${nome}-${max}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${w}" height="${h}" alt="${e(alt)}"${pigra ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
+<img src="assets/img/${nome}-${max}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${w}" height="${h}" alt="${e(alt)}"${pigra ? ' loading="lazy"' : ''}${prioritaria ? ' fetchpriority="high"' : ''} decoding="async">
 </picture>`;
   };
 
@@ -89,6 +89,7 @@ export function pagina(c, { footer, dimensioni, v }) {
     <div class="apertura">
       <p class="apertura-ente">${e(apertura.ente)}</p>
       <h1 id="titolo-apertura">${e(apertura.titolo)}</h1>
+      <p class="apertura-avviso">${e(apertura.avviso)} <a href="${site.enteUrl}">ASP Palermo</a>.</p>
       <div class="apertura-sotto">
         <p class="apertura-testo">${e(apertura.testo)}</p>
         <p class="azioni">
@@ -100,7 +101,7 @@ export function pagina(c, { footer, dimensioni, v }) {
 
     <div class="film" id="cortometraggio">
       <div class="film-quadro">
-        ${foto(film.immagine, film.alt, '100vw', { pigra: false })}
+        ${foto(film.immagine, film.alt, '100vw', { pigra: false, prioritaria: true })}
         ${film.sfondoVideo ? `<video class="film-video" muted loop playsinline preload="none" aria-hidden="true" data-src="${e(film.sfondoVideo)}"></video>` : ''}
       </div>
       <div class="film-testo">
@@ -134,7 +135,7 @@ export function pagina(c, { footer, dimensioni, v }) {
         <p>${e(chiSiamo.approccio)}</p>
       </div>
       <figure class="equipe-foto">
-        ${foto(chiSiamo.immagine, chiSiamo.alt, '(min-width: 900px) 55vw, 100vw')}
+        ${foto(chiSiamo.immagine, chiSiamo.alt, '(min-width: 900px) 55vw, 100vw', { pigra: false })}
         <figcaption>${e(chiSiamo.didascalia)}</figcaption>
       </figure>
     </div>
@@ -200,11 +201,11 @@ export function pagina(c, { footer, dimensioni, v }) {
     <div class="recapiti">
       <div><h3>Email</h3><p><a href="mailto:${contatti.email}">${e(contatti.email)}</a></p></div>
       <div><h3>Indirizzo</h3><p>${e(contatti.via)}<br>${e(contatti.cap)}</p></div>
-      <div><h3>Orari</h3><p>${e(contatti.giorni)}<br>${e(contatti.orario)}</p></div>
+      <div><h3>Orari</h3>${contatti.orari.map((o) => `<p>${[o.giorni, ...o.fasce].map(e).join('<br>')}</p>`).join('')}</div>
     </div>
     <div class="sede">
       <figure>
-        ${foto(recapiti.immagine, recapiti.alt, '(min-width: 900px) 62vw, 100vw')}
+        ${foto(recapiti.immagine, recapiti.alt, '(min-width: 900px) 62vw, 100vw', { pigra: false })}
         <figcaption>${e(recapiti.didascalia)}</figcaption>
       </figure>
       <div class="referenti">
