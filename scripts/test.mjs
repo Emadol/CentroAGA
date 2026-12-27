@@ -230,6 +230,33 @@ for (const [w, h] of [[320, 568], [360, 640], [375, 553], [390, 664], [390, 844]
   await ctx.close();
 }
 
+/* ---- Animazioni allo scorrimento ---- */
+for (const [nome, opzioni] of [['desktop', {}], ['telefono', { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }], ['movimento ridotto', { reducedMotion: 'reduce' }]]) {
+  const { ctx, page, errori } = await apri(opzioni);
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  const porta = async (sel, quota) => {
+    await page.evaluate(([sel, quota]) => scrollTo({ top: document.querySelector(sel).getBoundingClientRect().top + scrollY - innerHeight * quota, behavior: 'instant' }), [sel, quota]);
+    await page.waitForTimeout(700);
+  };
+  const stato = () => page.evaluate(() => ({
+    barra: document.querySelector('.avanzamento').hidden ? null : new DOMMatrix(getComputedStyle(document.querySelector('.avanzamento')).transform).a,
+    spostate: [...document.querySelectorAll('.locandina-elenco span')].filter((s) => Math.abs(new DOMMatrix(getComputedStyle(s).transform).e) > 1).length,
+    fuori: [...document.querySelectorAll('.locandina-elenco span')].filter((s) => { const r = s.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).length,
+    parole: document.querySelectorAll('.parola.spenta').length,
+    fasi: document.querySelectorAll('.fase.spenta').length,
+  }));
+  const prima = await (async () => { await porta('.locandina-elenco', 0.9); const l = await stato(); await porta('.distintivi', 0.9); const p = await stato(); await porta('.fasi', 0.9); const f = await stato(); return { barra: l.barra, spostate: l.spostate, fuori: l.fuori, parole: p.parole, fasi: f.fasi }; })();
+  const dopo = await (async () => { await porta('.locandina-elenco', 0.1); const l = await stato(); await porta('.distintivi', 0.15); const p = await stato(); await porta('.fasi', -0.4); const f = await stato(); return { spostate: l.spostate, parole: p.parole, fasi: f.fasi, barra: f.barra }; })();
+  if (opzioni.reducedMotion) {
+    prova('Animazioni: ferme con movimento ridotto', prima.barra === null && prima.spostate === 0 && prima.parole === 0 && prima.fasi === 0, JSON.stringify(prima));
+  } else {
+    prova(`Animazioni ${nome}: partono e arrivano al loro posto`, prima.spostate > 0 && prima.parole > 0 && prima.fasi === 3 && dopo.spostate === 0 && dopo.parole === 0 && dopo.fasi === 0 && dopo.barra > prima.barra, `${JSON.stringify(prima)} → ${JSON.stringify(dopo)}`);
+    prova(`Animazioni ${nome}: nessuna voce esce dallo schermo`, prima.fuori === 0);
+  }
+  prova(`Animazioni ${nome}: nessun errore`, errori.length === 0, errori.join(' | '));
+  await ctx.close();
+}
+
 /* ---- Movimento ridotto, senza JavaScript, tastiera ---- */
 {
   const { ctx, page } = await apri({ reducedMotion: 'reduce' });

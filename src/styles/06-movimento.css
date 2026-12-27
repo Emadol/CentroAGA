@@ -1,0 +1,10 @@
+/* Animazioni legate allo scorrimento (src/scripts/movimento.js) */
+.avanzamento { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: linear-gradient(90deg, var(--pervinca) 70%, var(--pesca)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.avanzamento[hidden] { display: none; }
+.locandina-elenco span { display: inline-block; }
+/* il grigio-viola delle parole spente resta leggibile (contrasto oltre 3:1 per il testo grande) */
+.parola { transition: color .3s; }
+.parola.spenta { color: #8589b5; }
+.fase::before { transition: background-color .35s, color .35s, box-shadow .5s, transform .45s var(--curva); box-shadow: 0 0 0 7px rgb(69 76 147 / .14); }
+.fase.spenta::before { background: var(--bianco); color: var(--pervinca); box-shadow: inset 0 0 0 2px #b9bdd6; transform: scale(.86); }
+@media print { .avanzamento { display: none; } }
