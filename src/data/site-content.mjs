@@ -19,8 +19,10 @@ export const contatti = {
   telefono: '091 703 5126',
   telefonoLink: '+390917035126',
   email: 'centroaga@asppalermo.org',
-  giorni: 'Lunedì - Venerdì',
-  orario: '9:00 - 17:00',
+  orari: [
+    { giorni: 'Lunedì - Giovedì', fasce: ['9:00 - 13:30', '14:00 - 17:30'] },
+    { giorni: 'Venerdì', fasce: ['9:00 - 13:30'] },
+  ],
   mappa: 'https://www.google.com/maps/search/?api=1&query=Via+Carmelo+Onorato+6+Palermo',
 };
 
@@ -36,6 +38,7 @@ export const navigazione = [
 export const apertura = {
   ente: 'ASP 6 Palermo',
   titolo: 'Accoglienza, diagnosi e cura per adolescenti e giovani adulti',
+  avviso: 'Sito informativo non ufficiale, creato da un paziente del Centro. Per i canali ufficiali:',
   testo: "Il Centro AGA è specializzato nell'accoglienza, diagnosi e cura di giovani tra i 16 e i 25 anni con disagio psichico e bisogni complessi. Grazie a un'équipe multiprofessionale offriamo percorsi personalizzati, servizi integrati gratuiti e riservati, con l'obiettivo di favorire il benessere psicologico, le capacità evolutive e l'inclusione sociale.",
   azione: ['#contatti', 'Contattaci'],
   azioneSecondaria: ['#accesso', 'Come Accedere'],
@@ -57,7 +60,7 @@ export const film = {
 
 export const inBreve = [
   { titolo: 'Età 16-25 anni', testo: "Specializzati nell'accompagnamento di adolescenti e giovani adulti nel loro percorso di crescita e benessere psicologico." },
-  { titolo: 'Équipe Multiprofessionale', testo: 'Psichiatri, psicologi, neuropsichiatri, educatori, assistenti sociali e tecnici della riabilitazione lavorano insieme per te.' },
+  { titolo: 'Équipe Multiprofessionale', testo: 'Medici, psicologi, infermieri, educatori e altri professionisti lavorano insieme per te.' },
   { titolo: 'Attività di Gruppo', testo: 'Teatro, musica, narrazione creativa, peer education e laboratori life-skills per favorire socializzazione e crescita.' },
   { titolo: 'Servizi Gratuiti e Riservati', testo: "L'accesso al Centro AGA è completamente gratuito e garantisce la massima riservatezza secondo il Codice Privacy." },
 ];
@@ -66,7 +69,7 @@ export const chiSiamo = {
   titolo: 'Chi Siamo',
   sottotitolo: "Un'équipe multidisciplinare dedicata al benessere dei giovani",
   approccioTitolo: 'Un Approccio Multidisciplinare alla Cura',
-  approccio: "L'équipe del Centro AGA opera con psichiatri, neuropsichiatri infantili, psicologi, tecnici della riabilitazione, educatori e assistenti sociali. Grazie a questa sinergia è possibile garantire un'assistenza multidisciplinare che tiene conto di tutte le dimensioni di vita dell'utente, dalla dimensione clinica a quella evolutiva e sociale.",
+  approccio: "L'équipe multiprofessionale del Centro AGA è composta da medici, psichiatri, neuropsichiatri infantili, psicologi, infermieri, operatori sanitari, pedagogisti, educatori, tecnici della riabilitazione e assistenti sociali. Le diverse figure collaborano per offrire un percorso di accoglienza, valutazione, cura e riabilitazione costruito sulle esigenze della persona, tenendo conto di tutte le dimensioni della sua vita: clinica, evolutiva e sociale.",
   vantaggiTitolo: "Vantaggi dell'Approccio Multiprofessionale",
   vantaggi: [
     'Diagnosi più accurate e complete',
@@ -91,8 +94,8 @@ export const cosaFacciamo = {
     collegamento: 'Guarda il cortometraggio del Centro',
   },
   aree: [
-    { titolo: 'Diagnosi e Cura', voci: ['Visite e colloqui psichiatrici', 'Colloqui psicologici terapeutici o di supporto', 'Test psicodiagnostici e valutazioni', "Intercettazione del disagio all'esordio"] },
-    { titolo: 'Interventi Psicoeducativi', voci: ['Interventi psicoeducativi individuali', 'Interventi terapeutici familiari', 'Riabilitazione personalizzata', 'Counseling e sostegno alle famiglie'] },
+    { titolo: 'Diagnosi e Cura', voci: ['Visite e colloqui psichiatrici', 'Colloqui psicologici terapeutici o di supporto', 'Psicoterapie individuali e familiari', 'Test psicodiagnostici e valutazioni', "Intercettazione del disagio all'esordio"] },
+    { titolo: 'Interventi Psicoeducativi', voci: ['Interventi psicoeducativi individuali e familiari', 'Interventi pedagogici', 'Interventi terapeutici familiari', 'Riabilitazione personalizzata', 'Counseling e sostegno alle famiglie'] },
     { titolo: 'Sviluppo Personale', voci: ['Gruppi life-skills', 'Peer education', 'Interventi psicosociali', 'Progetti di vita e inclusione sociale'] },
     { titolo: 'Integrazione e Rete', voci: ['Collaborazione con le scuole', 'Integrazione con altri Servizi ASP6', 'Collaborazione con il Tribunale', 'Raccordo con istituzioni del territorio'] },
     { titolo: 'Percorsi Evolutivi', voci: ['Potenziamento capacità evolutive', 'Attività socializzanti e aggregative', 'Sostegno alla motivazione', 'Accompagnamento alla crescita'] },

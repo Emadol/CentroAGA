@@ -3,6 +3,7 @@
 .apertura { width: min(100% - var(--margine) * 2, var(--larghezza)); margin-inline: auto; padding-block: clamp(36px, 7vh, 96px) clamp(36px, 6vh, 72px); }
 .apertura-ente { font: 640 1.15rem/1.2 var(--titoli); color: var(--pervinca); margin-bottom: 18px; }
 .apertura h1 { font-size: clamp(2.7rem, min(7.4vw, 12.5vh), 7.6rem); line-height: .92; max-width: 17ch; }
+.apertura-avviso { margin-top: 14px; font-size: .9rem; line-height: 1.5; color: var(--grigio); }
 .apertura-sotto { display: grid; grid-template-columns: minmax(0, 58ch) auto; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: clamp(20px, 3.5vh, 40px); }
 .apertura-testo { color: var(--grigio); font-size: 1.05rem; }
 
@@ -22,9 +23,9 @@
 }
 
 /* ---- regia ---- */
-.cinema .scena { height: 330svh; position: relative; }
+.cinema .scena { height: 220svh; position: relative; }
 .cinema .scena-palco { position: sticky; top: var(--testata); height: calc(100svh - var(--testata)); overflow: hidden; }
-.cinema .apertura { position: relative; z-index: 1; opacity: calc(1 - var(--a, 0) * 1.5); transform: translateY(calc(var(--a, 0) * -90px)) scale(calc(1 - var(--a, 0) * .06)); transform-origin: 20% 0; }
+.cinema .apertura { position: relative; z-index: 1; transform: translateY(calc(var(--a, 0) * -90px)) scale(calc(1 - var(--a, 0) * .06)); transform-origin: 20% 0; }
 .cinema .film { position: absolute; inset: 0; background: none; z-index: 2; pointer-events: none; }
 .cinema .film::before { content: ''; position: absolute; inset: 0; background: var(--notte); opacity: var(--n, 0); }
 /* il quadro parte come una finestra in basso e si apre fino a riempire lo schermo */
@@ -41,6 +42,15 @@
   .cinema .film-testo { padding-bottom: 28px; gap: 12px; }
   .cinema .film-testo h2 { font-size: clamp(2.6rem, 12vw, 5rem); }
   .cinema .film-testo > p { font-size: .98rem; line-height: 1.5; }
+}
+
+/* se la barra del browser si ritira, sotto il palco non deve comparire una striscia chiara */
+.cinema .scena-palco[data-verticale='1'] { box-shadow: 0 88px 0 rgb(15 16 36 / var(--n, 0)); }
+/* telefoni bassi: testo del cortometraggio più compatto */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .cinema .film-testo { gap: 8px; padding-bottom: 14px; }
+  .cinema .film-testo h2 { font-size: clamp(2rem, 9vw, 3rem); }
+  .cinema .film-testo > p { font-size: .88rem; line-height: 1.4; }
 }
 
 /* ---- finestra del video ---- */

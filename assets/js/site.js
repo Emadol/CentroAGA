@@ -53,26 +53,41 @@
     cinema = false;
     radice.classList.remove('cinema');
     testo.inert = false;
+    apertura.inert = false;
+    scena.style.height = '';
+    palco.style.height = '';
+    palco.style.top = '';
+    palco.dataset.verticale = '';
+    const verticale = innerWidth <= innerHeight;
     // Regia solo se il movimento è consentito e lo schermo è abbastanza alto
-    if (riduci.matches || innerHeight < 560) return;
+    // (le finestre altissime sono di solito catture a pagina intera: resterebbero grandi vuoti)
+    if (riduci.matches || innerHeight > 1800 || innerHeight < (verticale ? 420 : 560)) return;
     radice.classList.add('cinema');
     const W = palco.clientWidth;
-    const H = palco.clientHeight;
+    const V = palco.clientHeight; // parte visibile sotto la testata
     const fineApertura = apertura.offsetHeight;
-    // se il testo di apertura occupa quasi tutto lo schermo, resta l'impaginazione semplice
-    if (fineApertura > H - 40) { radice.classList.remove('cinema'); return; }
+    // in orizzontale, se il testo di apertura occupa quasi tutto lo schermo, resta l'impaginazione semplice
+    if (!verticale && fineApertura > V - 40) { radice.classList.remove('cinema'); return; }
     const margine = Math.max(20, W * 0.055);
-    const verticale = W <= H;
     const larga = W - margine * 2;
-    const inizio = { top: fineApertura, left: margine, width: larga, height: verticale ? larga * 0.625 : Math.max(H - fineApertura, H * 0.34), raggio: 22 };
-    let fine = { top: 0, left: 0, width: W, height: H, raggio: 0 };
+    let extra = 0;
+    let inizio = { top: fineApertura, left: margine, width: larga, height: Math.max(V - fineApertura, V * 0.34), raggio: 22 };
+    let fine = { top: 0, left: 0, width: W, height: V, raggio: 0 };
     if (verticale) {
-      // schermi verticali: il fotogramma resta quasi intero (le due persone si vedono), col testo sotto
-      const alto = W * 0.625;
-      fine = { top: Math.max(0, (H - testo.offsetHeight - alto) / 2), left: 0, width: W, height: alto, raggio: 0 };
+      // Sui telefoni l'apertura è spesso più alta dello schermo: prima scorre tutta,
+      // poi il palco si ferma (con "top" negativo) e parte l'animazione.
+      const H = Math.max(V, fineApertura + Math.min(larga * 0.625, V * 0.34));
+      extra = H - V;
+      palco.style.top = `${(parseFloat(getComputedStyle(palco).top) || 0) - extra}px`;
+      palco.style.height = `${H}px`;
+      scena.style.height = `${H + V * 1.2}px`;
+      palco.dataset.verticale = '1';
+      inizio.height = Math.min(larga * 0.625, H - fineApertura);
+      // il fotogramma resta quasi intero (le due persone si vedono), col testo sotto
+      const alto = Math.min(W * 0.625, Math.max(150, V - testo.offsetHeight - 8));
+      fine = { top: extra + Math.max(0, (V - testo.offsetHeight - alto) / 2), left: 0, width: W, height: alto, raggio: 0 };
     }
-    palco.dataset.verticale = verticale ? '1' : '';
-    misure = { inizio, fine };
+    misure = { inizio, fine, extra };
     cinema = true;
     disegna();
   }
@@ -86,8 +101,10 @@
     if (!cinema) return;
     const corsa = scena.offsetHeight - palco.offsetHeight;
     const p = limita(((parseFloat(getComputedStyle(palco).top) || 0) - scena.getBoundingClientRect().top) / corsa);
-    const a = tratto(p, 0.02, 0.42); // il quadro si apre
-    const b = tratto(p, 0.44, 0.66); // entra il titolo
+    // sugli schermi verticali il fotogramma sale prima, così non passa sotto al titolo
+    const verticale = Boolean(palco.dataset.verticale);
+    const a = tratto(p, 0, verticale ? 0.3 : 0.42); // il quadro si apre
+    const b = verticale ? tratto(p, 0.2, 0.34) : tratto(p, 0.14, 0.32); // entra il titolo
     const { inizio, fine } = misure;
     const s = film.style;
     for (const k of ['top', 'left', 'width', 'height', 'raggio']) {
@@ -97,7 +114,7 @@
     palco.style.setProperty('--a', a.toFixed(3));
     palco.style.setProperty('--b', b.toFixed(3));
     // fondo notte solo sugli schermi verticali, dove il fotogramma non copre tutto
-    palco.style.setProperty('--n', palco.dataset.verticale ? tratto(p, 0.2, 0.42).toFixed(3) : 0);
+    palco.style.setProperty('--n', verticale ? tratto(p, 0.06, 0.2).toFixed(3) : 0);
     testo.inert = b < 0.5;
     apertura.inert = a > 0.6;
   }
@@ -128,7 +145,8 @@
     if (!cinema || !e.target.matches(':focus-visible')) return;
     const corsa = scena.offsetHeight - palco.offsetHeight;
     const inizioScena = scena.offsetTop;
-    scrollTo({ top: inizioScena + (testo.contains(e.target) ? corsa * 0.8 : 0), behavior: 'instant' });
+    const nelFilm = testo.contains(e.target);
+    scrollTo({ top: nelFilm ? inizioScena + misure.extra + corsa * 0.8 : 0, behavior: 'instant' });
   });
 
   /* ---- Video di sfondo facoltativo: si carica solo quando serve ---- */
